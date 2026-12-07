@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --warm-cream: #F6EFE2;
+  --soft-white: #FCF9F2;
+  --linen-tint: #EFE5D3;
+  --deep-forest: #173025;
+  --deep-forest-hover: #214234;
+  --forest-muted: #3A5648;
+  --jaggery-gold: #A85E16;
+  --golden-amber: #D4902F;
+  --amber-soft: #F3E2C3;
+  --charcoal: #1E1C18;
+  --charcoal-muted: #565047;
+  --border-hairline: #DED3C0;
+  --border-strong: #C6B79E;
+  --danger: #9B2C2C;
+  --success: #1E6B47;
+
+  --background: var(--warm-cream);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
+  --color-cream: var(--warm-cream);
+  --color-soft-white: var(--soft-white);
+  --color-linen: var(--linen-tint);
+  --color-forest: var(--deep-forest);
+  --color-forest-hover: var(--deep-forest-hover);
+  --color-forest-muted: var(--forest-muted);
+  --color-jaggery: var(--jaggery-gold);
+  --color-amber: var(--golden-amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--charcoal-muted);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-serif: var(--font-libre-baskerville), var(--font-noto-serif-bengali), Georgia, serif;
+  --font-sans: var(--font-hanken-grotesk), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-bengali: var(--font-noto-serif-bengali), var(--font-hind-siliguri), serif;
+  --font-bengali-sans: var(--font-hind-siliguri), var(--font-hanken-grotesk), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--warm-cream);
+  color: var(--charcoal);
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--warm-cream);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  caret-color: var(--jaggery-gold);
+  overflow-x: hidden;
+}
+
+/* Themed browser surfaces */
+::selection {
+  background-color: var(--amber-soft);
+  color: var(--deep-forest);
+}
+
+::-moz-selection {
+  background-color: var(--amber-soft);
+  color: var(--deep-forest);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 2px solid var(--warm-cream);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest-muted);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--jaggery-gold);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Editorial warm grain texture subtle overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(23, 48, 37, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle authored reveal curve */
+@keyframes harvestRise {
+  from {
+    opacity: 0.92;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-harvest-rise {
+  animation: harvestRise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-harvest-rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
